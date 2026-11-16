@@ -266,6 +266,10 @@ class MathFieldState extends State<MathField> with TickerProviderStateMixin {
       if (status == AnimationStatus.dismissed) {
         _overlayEntry?.remove();
         _overlayEntry = null;
+        // The PopScope in build reads canPop from the overlay. Without a
+        // rebuild here it keeps canPop false after the keyboard closes, and
+        // the back gesture can never pop the route again.
+        if (mounted) setState(() {});
       } else if (status == AnimationStatus.completed) {
         _showFieldOnScreen();
       }
